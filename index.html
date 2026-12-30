@@ -7,21 +7,8 @@
 		<link rel="preconnect" href="https://fonts.googleapis.com">
 		<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 		<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;700&display=swap" rel="stylesheet">
-		<script type="module" src="/sketch.js"></script>
+		<script type="module" src="/src/main.ts"></script>
 		<link rel="stylesheet" href="style.css">
-		<style>
-			#app { display: none; }
-			html.js-enabled #app { display: flex; }
-			.noscript-message {
-				color: rgb(218, 218, 218);
-				font-family: "Space Grotesk", sans-serif;
-				text-align: center;
-				padding: 2em;
-				max-width: 32em;
-				margin: 2em auto;
-				line-height: 1.5;
-			}
-		</style>
 		<script>
 			document.documentElement.classList.add("js-enabled");
 		</script>
@@ -35,16 +22,22 @@
 				<h1>Maze Builder Solver</h1>
 				<p class="tagline">Build a maze, race the clock, or challenge the AI.</p>
 			</header>
-			<div id="sketchContainer" tabindex="0" aria-label="Maze canvas"></div>
+			<div id="sketchContainer" role="region" tabindex="0" aria-label="Maze canvas"></div>
+			<div id="dpadControls" class="dpad" role="group" aria-label="Directional controls">
+				<button type="button" class="buttonStyle dpad-btn dpad-up" data-dir="up" aria-label="Move up" disabled>&#9650;</button>
+				<button type="button" class="buttonStyle dpad-btn dpad-left" data-dir="left" aria-label="Move left" disabled>&#9664;</button>
+				<button type="button" class="buttonStyle dpad-btn dpad-right" data-dir="right" aria-label="Move right" disabled>&#9654;</button>
+				<button type="button" class="buttonStyle dpad-btn dpad-down" data-dir="down" aria-label="Move down" disabled>&#9660;</button>
+			</div>
 			<div id="ui" class="control-panel">
 				<section class="control-group actions" aria-label="Maze actions">
-					<button id="buildButton" class="buttonStyle">BUILD</button>
-					<button id="solveButton" class="buttonStyle">SOLVE</button>
-					<button id="resetButton" class="buttonStyle">RESET</button>
+					<button type="button" id="buildButton" class="buttonStyle">BUILD</button>
+					<button type="button" id="solveButton" class="buttonStyle">SOLVE</button>
+					<button type="button" id="resetButton" class="buttonStyle">RESET</button>
 				</section>
 
 				<section class="control-group status" aria-label="Play status">
-					<p id="playStatus"></p>
+					<p id="playStatus" role="status" aria-live="polite" aria-atomic="true"></p>
 					<div class="stat-row">
 						<p id="playerTimer" class="timerDisplay">Player: 0.00s</p>
 						<p id="solverTimer" class="timerDisplay">Solver: 0.00s</p>
@@ -56,18 +49,24 @@
 					</div>
 				</section>
 
-				<section class="control-group settings" aria-label="Race and size settings">
+				<section class="control-group settings" aria-label="Race, speed, and size settings">
 					<div class="setting-row">
 						<label class="raceOption" for="raceToggle">
 							<input type="checkbox" id="raceToggle">
 							Race AI opponent
 						</label>
 						<label class="difficultyLabel" for="difficultySelect">Difficulty</label>
-						<select id="difficultySelect" disabled>
+						<select id="difficultySelect" class="selectControl" disabled>
 							<option value="easy">Easy</option>
 							<option value="medium" selected>Medium</option>
 							<option value="hard">Hard</option>
 							<option value="extreme">Extreme</option>
+						</select>
+						<label class="speedLabel" for="speedSelect">Speed</label>
+						<select id="speedSelect" class="selectControl">
+							<option value="normal" selected>Normal</option>
+							<option value="fast">Fast</option>
+							<option value="instant">Instant</option>
 						</select>
 					</div>
 					<div class="setting-row size-row">
